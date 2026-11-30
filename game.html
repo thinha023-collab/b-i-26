@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Game kiểm tra tốc độ phản xạ với ba cấp độ">
+    <title>Game kiểm tra tốc độ phản xạ | Bài tập 26</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body class="game-page">
+    <main class="game-card">
+        <a class="back-link" href="trangchu.html">← Trang chủ</a>
+        <header>
+            <p class="eyebrow">BÀI TẬP 26</p>
+            <h1>Game kiểm tra tốc độ phản xạ</h1>
+        </header>
+
+        <div class="toolbar">
+            <button id="btnBgColor" class="button button-secondary" type="button">Đổi màu nền ngẫu nhiên</button>
+            <button id="btnPlayer" class="button button-secondary" type="button">Người chơi</button>
+        </div>
+        <p id="playerInfo" class="player-info" aria-live="polite"></p>
+
+        <div class="setup-row">
+            <label for="timeSelect">Thời gian chơi</label>
+            <select id="timeSelect">
+                <option value="10">10 giây</option>
+                <option value="15">15 giây</option>
+                <option value="30" selected>30 giây</option>
+                <option value="60">60 giây</option>
+            </select>
+            <label class="player-label" for="playerName">Tên người chơi</label>
+            <input id="playerName" type="text" maxlength="24" value="Cù Thị Nhã Thi" autocomplete="name">
+            <button id="btnStart" class="button button-primary" type="button">Bắt đầu chơi</button>
+        </div>
+
+        <section class="stats" aria-label="Thông số trò chơi">
+            <div class="stat"><span>Thời gian</span><strong><span id="timeLeft">30</span>s</strong></div>
+            <div class="stat"><span>Điểm tổng</span><strong id="score">0</strong></div>
+            <div class="stat"><span>Cấp độ</span><strong id="level">Level 1</strong></div>
+            <div class="stat"><span>Tiến độ cấp</span><strong id="levelProgress">0 / 6</strong></div>
+        </section>
+
+        <p id="levelMessage" class="level-message" aria-live="polite">Level 1 — chậm. Đạt 5/6 điểm cấp để lên level tiếp theo.</p>
+        <div id="playArea" class="play-area" aria-label="Sân chơi">
+            <button id="target" class="target" type="button" aria-label="Bấm vào mục tiêu" hidden></button>
+            <p id="playHint" class="play-hint">Bấm “Bắt đầu chơi” để bắt đầu.</p>
+        </div>
+
+        <p id="resultMessage" class="result-message" aria-live="polite"></p>
+
+        <section class="leaderboard" aria-labelledby="leaderboard-title">
+            <h2 id="leaderboard-title">5 người chơi có điểm cao nhất</h2>
+            <ol id="leaderboardList" class="leaderboard-list"></ol>
+            <p id="leaderboardEmpty" class="muted">Chưa có kết quả được lưu trên thiết bị này.</p>
+        </section>
+    </main>
+</body>
+</html>
